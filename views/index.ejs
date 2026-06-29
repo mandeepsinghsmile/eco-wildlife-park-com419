@@ -1,0 +1,166 @@
+<%- include('partials/header', { title, pageStyle: 'home' }) %>
+
+<!-- Hero Section -->
+<section class="hero" aria-label="Welcome to Eco-Adventure Wildlife Park">
+  <div class="hero-bg">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Welcome to</span>
+    <h1 class="hero-title">Eco-Adventure<br /><em>Wildlife Park</em></h1>
+    <p class="hero-subtitle">Five extraordinary habitats. Hundreds of incredible species. Memories that last a lifetime.</p>
+    <div class="hero-cta">
+      <a href="/habitats" class="btn btn-primary" id="hero-explore-btn">Explore Habitats</a>
+      <a href="/events" class="btn btn-secondary" id="hero-events-btn">Upcoming Events</a>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator" aria-hidden="true">
+    <div class="scroll-mouse">
+      <div class="scroll-wheel"></div>
+    </div>
+    <span>Scroll to discover</span>
+  </div>
+</section>
+
+<!-- Opening Times Highlight -->
+<section class="opening-highlight" aria-labelledby="opening-heading">
+  <div class="container">
+    <div class="opening-grid">
+      <div class="opening-card">
+        <span class="opening-card-icon" aria-hidden="true">🕘</span>
+        <div>
+          <h2 id="opening-heading" class="opening-card-title">Open Every Day</h2>
+          <p class="opening-card-time">9:00am – 6:00pm</p>
+          <p class="opening-card-sub">365 days a year · Last entry 5:00pm</p>
+        </div>
+      </div>
+      <div class="opening-card">
+        <span class="opening-card-icon" aria-hidden="true">📍</span>
+        <div>
+          <h3 class="opening-card-title">Find Us</h3>
+          <p class="opening-card-time">Wildwood Valley, Greenfield</p>
+          <p class="opening-card-sub">Free parking · EV charging available</p>
+        </div>
+      </div>
+      <div class="opening-card">
+        <span class="opening-card-icon" aria-hidden="true">♿</span>
+        <div>
+          <h3 class="opening-card-title">Fully Accessible</h3>
+          <p class="opening-card-time">Wheelchair Friendly</p>
+          <p class="opening-card-sub">Free wheelchair hire · All paths paved</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Habitats Section -->
+<section class="habitats-section" aria-labelledby="habitats-section-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Discover</span>
+      <h2 id="habitats-section-heading" class="section-title">Our Wildlife Habitats</h2>
+      <p class="section-subtitle">Journey through five extraordinary ecosystems, each home to remarkable creatures and unforgettable experiences.</p>
+    </div>
+    <div class="habitats-grid" id="habitats-grid" aria-live="polite">
+      <% habitats.forEach(habitat => { %>
+      <article class="habitat-card" style="--accent: <%= habitat.theme_color %>">
+        <div class="habitat-card-img-wrap">
+          <div class="habitat-card-img" style="background-image: url('<%= habitat.image_url %>')" role="img" aria-label="<%= habitat.name %> habitat"></div>
+          <div class="habitat-card-overlay"></div>
+          <span class="habitat-card-icon" aria-hidden="true"><%= habitat.icon %></span>
+        </div>
+        <div class="habitat-card-body">
+          <h3 class="habitat-card-title"><%= habitat.name %></h3>
+          <p class="habitat-card-desc"><%= habitat.description %></p>
+          <a href="/habitats/<%= habitat.slug %>" class="habitat-card-link" aria-label="Explore <%= habitat.name %>">
+            Explore <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+    <div class="section-footer">
+      <a href="/habitats" class="btn btn-outline" id="view-all-habitats-btn">View All Habitats</a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section" aria-label="Park statistics">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-number">5</span>
+        <span class="stat-label">Unique Habitats</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">120+</span>
+        <span class="stat-label">Species of Wildlife</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">20+</span>
+        <span class="stat-label">Experiences &amp; Exhibits</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">365</span>
+        <span class="stat-label">Days a Year</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Upcoming Events Section -->
+<% if (upcomingEvents.length > 0) { %>
+<section class="events-preview" aria-labelledby="events-preview-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">What's On</span>
+      <h2 id="events-preview-heading" class="section-title">Upcoming Events</h2>
+      <p class="section-subtitle">Don't miss our exciting programme of wildlife festivals, conservation talks, and family activities.</p>
+    </div>
+    <div class="events-preview-grid">
+      <% upcomingEvents.forEach(event => { %>
+      <article class="event-preview-card">
+        <div class="event-preview-img" style="background-image: url('<%= event.image_url %>')" role="img" aria-label="<%= event.title %>"></div>
+        <div class="event-preview-body">
+          <span class="event-badge event-badge-<%= event.category %>">
+            <%= event.category.replace(/_/g, ' ') %>
+          </span>
+          <h3 class="event-preview-title"><%= event.title %></h3>
+          <p class="event-preview-date">
+            <time datetime="<%= event.event_date %>">
+              <%= new Date(event.event_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) %>
+            </time>
+          </p>
+          <p class="event-preview-desc"><%= event.description %></p>
+          <a href="/events/<%= event.id %>" class="event-preview-link" aria-label="Learn more about <%= event.title %>">Learn More →</a>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+    <div class="section-footer">
+      <a href="/events" class="btn btn-outline" id="view-all-events-btn">View All Events</a>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<!-- Activity Promo Section -->
+<section class="activity-promo" aria-labelledby="activity-promo-heading">
+  <div class="container">
+    <div class="activity-promo-inner">
+      <div class="activity-promo-text">
+        <span class="section-eyebrow">For Kids &amp; Families</span>
+        <h2 id="activity-promo-heading" class="section-title">Play the Animal Memory Game</h2>
+        <p>Test your memory and learn about our amazing wildlife at the same time! Flip cards and match animal pairs in our fun, park-themed memory challenge.</p>
+        <a href="/activity" class="btn btn-primary" id="play-game-btn">Play Now 🎮</a>
+      </div>
+      <div class="activity-promo-emoji" aria-hidden="true">
+        🦁🐘🦎🐻‍❄️🦈
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
