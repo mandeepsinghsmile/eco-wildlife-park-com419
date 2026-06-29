@@ -1,0 +1,36 @@
+<%- include('partials/header', { title, pageStyle: 'habitats' }) %>
+
+<section class="page-hero page-hero--habitats" aria-label="Habitats page header">
+  <div class="page-hero-content">
+    <span class="section-eyebrow">Explore the Park</span>
+    <h1 class="page-hero-title">Our Wildlife Habitats</h1>
+    <p class="page-hero-subtitle">Five extraordinary ecosystems. Hundreds of magnificent creatures. Endless wonder.</p>
+  </div>
+</section>
+
+<section class="habitats-page" aria-labelledby="habitats-page-heading">
+  <div class="container">
+    <h2 class="sr-only" id="habitats-page-heading">All Habitats</h2>
+    <div class="habitats-full-grid">
+      <% habitats.forEach((habitat, index) => { %>
+      <article class="habitat-full-card <%= index % 2 === 1 ? 'habitat-full-card--reversed' : '' %>" id="habitat-<%= habitat.slug %>">
+        <div class="habitat-full-img-wrap">
+          <div class="habitat-full-img" style="background-image: url('<%= habitat.image_url %>'); --accent: <%= habitat.theme_color %>" role="img" aria-label="<%= habitat.name %>"></div>
+          <div class="habitat-full-badge" style="background-color: <%= habitat.theme_color %>">
+            <span aria-hidden="true"><%= habitat.icon %></span>
+          </div>
+        </div>
+        <div class="habitat-full-body">
+          <h3 class="habitat-full-title"><%= habitat.name %></h3>
+          <p class="habitat-full-desc"><%= habitat.description %></p>
+          <a href="/habitats/<%= habitat.slug %>" class="btn btn-primary" style="--btn-color: <%= habitat.theme_color %>" aria-label="Explore <%= habitat.name %> habitat">
+            Explore <%= habitat.name %> →
+          </a>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

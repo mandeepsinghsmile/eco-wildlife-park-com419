@@ -1,0 +1,143 @@
+<%- include('partials/header', { title, pageStyle: 'contact', pageScript: 'contact' }) %>
+
+<section class="page-hero page-hero--contact" aria-label="Contact page header">
+  <div class="page-hero-content">
+    <span class="section-eyebrow">Get In Touch</span>
+    <h1 class="page-hero-title">Contact Us</h1>
+    <p class="page-hero-subtitle">We'd love to hear from you. Reach out to our friendly team below.</p>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-layout">
+
+      <!-- Contact Info -->
+      <aside class="contact-info" aria-labelledby="contact-info-heading">
+        <h2 id="contact-info-heading" class="contact-info-title">Park Information</h2>
+        <div class="info-cards">
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">🕘</span>
+            <div>
+              <h3>Opening Hours</h3>
+              <p>Every day: 9:00am – 6:00pm</p>
+              <p>Last entry: 5:00pm</p>
+              <p>Open 365 days a year</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">📍</span>
+            <div>
+              <h3>Location</h3>
+              <address>
+                Wildwood Valley<br />
+                Greenfield, GL1 2EW<br />
+                Just off the A-12
+              </address>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">📞</span>
+            <div>
+              <h3>Phone</h3>
+              <p><a href="tel:+441234567890">+44 (0)1234 567 890</a></p>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">✉️</span>
+            <div>
+              <h3>Email</h3>
+              <p><a href="mailto:hello@ecowildpark.co.uk">hello@ecowildpark.co.uk</a></p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Contact Form -->
+      <div class="contact-form-wrap">
+        <h2 class="contact-form-title">Send Us a Message</h2>
+
+        <!-- Success/Error messages for non-JS fallback -->
+        <% if (success) { %>
+        <div class="form-success" role="alert">
+          <span aria-hidden="true">✅</span>
+          <strong>Message sent!</strong> Thank you for contacting us. We'll be in touch soon.
+        </div>
+        <% } %>
+        <% if (error) { %>
+        <div class="form-error" role="alert"><span aria-hidden="true">⚠️</span> <%= error %></div>
+        <% } %>
+
+        <!-- AJAX response area -->
+        <div id="form-response" role="alert" aria-live="assertive"></div>
+
+        <form id="contact-form" action="/contact" method="POST" novalidate aria-label="Contact form">
+          <div class="form-group">
+            <label for="contact-name">Full Name <span class="required" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="contact-name"
+              name="name"
+              placeholder="e.g. Jane Smith"
+              required
+              aria-required="true"
+              autocomplete="name"
+            />
+            <span class="field-error" id="name-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email">Email Address <span class="required" aria-hidden="true">*</span></label>
+            <input
+              type="email"
+              id="contact-email"
+              name="email"
+              placeholder="e.g. jane@example.com"
+              required
+              aria-required="true"
+              autocomplete="email"
+            />
+            <span class="field-error" id="email-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-subject">Subject <span class="required" aria-hidden="true">*</span></label>
+            <select id="contact-subject" name="subject" required aria-required="true">
+              <option value="">Select a subject…</option>
+              <option value="General Enquiry">General Enquiry</option>
+              <option value="School Visit">School Visit</option>
+              <option value="Corporate Event">Corporate Event</option>
+              <option value="Accessibility Query">Accessibility Query</option>
+              <option value="Events Information">Events Information</option>
+              <option value="Feedback">Feedback</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="field-error" id="subject-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">Message <span class="required" aria-hidden="true">*</span></label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="6"
+              placeholder="Tell us how we can help…"
+              required
+              aria-required="true"
+              minlength="10"
+            ></textarea>
+            <span class="field-error" id="message-error" role="alert"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="contact-submit-btn">
+            <span class="btn-text">Send Message</span>
+            <span class="btn-loading" aria-hidden="true" hidden>Sending…</span>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,89 @@
+<%- include('partials/header', { title, pageStyle: 'events' }) %>
+
+<%
+  const displayDate = new Date(event.event_date).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const categoryLabel = event.category.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+%>
+
+<section class="event-detail-hero <%= isPast ? 'event-detail-hero--past' : '' %>" aria-label="<%= event.title %>">
+  <div class="event-detail-bg" style="background-image: url('<%= event.image_url %>')"></div>
+  <div class="event-detail-overlay"></div>
+  <div class="event-detail-hero-content">
+    <a href="/events" class="back-link" aria-label="Back to all events">← All Events</a>
+    <% if (isPast) { %>
+      <div class="event-past-badge" role="alert" aria-label="This event has already taken place">
+        <span aria-hidden="true">📅</span> This Event Has Already Occurred
+      </div>
+    <% } %>
+    <span class="event-badge event-badge-<%= event.category %>"><%= categoryLabel %></span>
+    <h1 class="event-detail-title"><%= event.title %></h1>
+    <p class="event-detail-date">
+      <time datetime="<%= event.event_date %>"><%= displayDate %></time>
+    </p>
+    <% if (event.habitat_name) { %>
+      <p class="event-detail-location">
+        <a href="/habitats/<%= event.habitat_slug %>">📍 <%= event.habitat_name %></a>
+      </p>
+    <% } %>
+  </div>
+</section>
+
+<section class="event-detail-body">
+  <div class="container">
+    <div class="event-detail-layout">
+
+      <article class="event-detail-content">
+        <% if (isPast) { %>
+        <div class="event-past-notice" role="status" aria-label="Past event notice">
+          <span aria-hidden="true">⏰</span>
+          <div>
+            <strong>This event has already taken place.</strong>
+            <p>It occurred on <time datetime="<%= event.event_date %>"><%= displayDate %></time>. Check our <a href="/events">upcoming events</a> for what's on next!</p>
+          </div>
+        </div>
+        <% } %>
+
+        <div class="event-long-desc">
+          <h2>About This Event</h2>
+          <p><%= event.long_description %></p>
+        </div>
+      </article>
+
+      <aside class="event-detail-sidebar">
+        <div class="event-info-card">
+          <h3>Event Details</h3>
+          <dl class="event-info-list">
+            <dt>Date</dt>
+            <dd><time datetime="<%= event.event_date %>"><%= displayDate %></time></dd>
+            <dt>Category</dt>
+            <dd><%= categoryLabel %></dd>
+            <% if (event.habitat_name) { %>
+            <dt>Location</dt>
+            <dd><a href="/habitats/<%= event.habitat_slug %>"><%= event.habitat_name %></a></dd>
+            <% } %>
+            <dt>Status</dt>
+            <dd class="<%= isPast ? 'status-past' : 'status-upcoming' %>">
+              <%= isPast ? '⏰ Past Event' : '✅ Upcoming' %>
+            </dd>
+          </dl>
+        </div>
+
+        <% if (!isPast) { %>
+        <div class="event-cta-card">
+          <h3>Interested?</h3>
+          <p>For more information about this event, get in touch with our team.</p>
+          <a href="/contact?subject=Events+Information" class="btn btn-primary" id="event-enquire-btn">Enquire Now</a>
+        </div>
+        <% } %>
+
+        <div class="event-more-events">
+          <h3>More Events</h3>
+          <a href="/events" class="btn btn-outline">View All Events →</a>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

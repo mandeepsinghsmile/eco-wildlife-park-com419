@@ -1,0 +1,103 @@
+<%- include('partials/header', { title, pageStyle: 'activity', pageScript: 'activity' }) %>
+
+<section class="page-hero page-hero--activity" aria-label="Activity game header">
+  <div class="page-hero-content">
+    <span class="section-eyebrow">For Families &amp; Kids</span>
+    <h1 class="page-hero-title">Animal Memory Game 🃏</h1>
+    <p class="page-hero-subtitle">Can you match all the safari animals? Flip the cards and find the pairs!</p>
+  </div>
+</section>
+
+<section class="activity-section">
+  <div class="container">
+
+    <div class="game-container">
+
+      <!-- Game controls -->
+      <div class="game-controls" aria-label="Game controls">
+        <div class="game-stats">
+          <div class="game-stat" aria-live="polite" aria-label="Moves taken">
+            <span class="game-stat-num" id="moves-count">0</span>
+            <span class="game-stat-label">Moves</span>
+          </div>
+          <div class="game-stat" aria-live="polite" aria-label="Pairs matched">
+            <span class="game-stat-num" id="pairs-count">0</span>
+            <span class="game-stat-label">Pairs Found</span>
+          </div>
+          <div class="game-stat" aria-live="polite" aria-label="Time elapsed">
+            <span class="game-stat-num" id="timer">0:00</span>
+            <span class="game-stat-label">Time</span>
+          </div>
+        </div>
+
+        <div class="game-buttons">
+          <button class="btn btn-primary" id="start-game-btn">Start New Game</button>
+          <div class="difficulty-select">
+            <label for="difficulty">Difficulty:</label>
+            <select id="difficulty" aria-label="Select game difficulty">
+              <option value="easy">Easy (8 pairs)</option>
+              <option value="medium" selected>Medium (12 pairs)</option>
+              <option value="hard">Hard (16 pairs)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game board -->
+      <div class="game-board" id="game-board" role="grid" aria-label="Memory card game board">
+        <p class="game-start-msg" id="game-start-msg">Press <strong>Start New Game</strong> to begin!</p>
+      </div>
+
+      <!-- Win modal -->
+      <div class="game-win-modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+        <div class="win-modal-content">
+          <div class="win-emoji" aria-hidden="true">🎉</div>
+          <h2 id="win-title">You Found All the Animals!</h2>
+          <div class="win-stats">
+            <p>Completed in <strong id="win-moves"></strong> moves</p>
+            <p>Time: <strong id="win-time"></strong></p>
+          </div>
+          <p class="win-message">Amazing! You're a true wildlife champion! 🦁</p>
+          <button class="btn btn-primary" id="play-again-btn">Play Again</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Game instructions -->
+    <aside class="game-instructions" aria-labelledby="instructions-heading">
+      <h2 id="instructions-heading">How to Play</h2>
+      <ol class="instructions-list">
+        <li>Click <strong>Start New Game</strong> to shuffle and deal the cards.</li>
+        <li>Click any card to reveal the hidden animal.</li>
+        <li>Click a second card — if they match, they stay face up!</li>
+        <li>If they don't match, they flip back over after a short pause.</li>
+        <li>Keep going until all pairs are found. Can you do it in as few moves as possible?</li>
+      </ol>
+      <div class="animals-key" aria-label="Animal key for the game">
+        <h3>Animals in the Game</h3>
+        <div class="animals-key-grid" aria-label="List of animals you might find">
+          <div class="animal-key-item"><span aria-hidden="true">🦁</span> Lion</div>
+          <div class="animal-key-item"><span aria-hidden="true">🐘</span> Elephant</div>
+          <div class="animal-key-item"><span aria-hidden="true">🦒</span> Giraffe</div>
+          <div class="animal-key-item"><span aria-hidden="true">🦓</span> Zebra</div>
+          <div class="animal-key-item"><span aria-hidden="true">🐊</span> Crocodile</div>
+          <div class="animal-key-item"><span aria-hidden="true">🐻‍❄️</span> Polar Bear</div>
+          <div class="animal-key-item"><span aria-hidden="true">🦈</span> Shark</div>
+          <div class="animal-key-item"><span aria-hidden="true">🦜</span> Macaw</div>
+          <div class="animal-key-item"><span aria-hidden="true">🦧</span> Orangutan</div>
+          <div class="animal-key-item"><span aria-hidden="true">🐍</span> Snake</div>
+          <div class="animal-key-item"><span aria-hidden="true">🦊</span> Arctic Fox</div>
+          <div class="animal-key-item"><span aria-hidden="true">🐧</span> Penguin</div>
+          <div class="animal-key-item"><span aria-hidden="true">🐬</span> Dolphin</div>
+          <div class="animal-key-item"><span aria-hidden="true">🦎</span> Komodo Dragon</div>
+          <div class="animal-key-item"><span aria-hidden="true">🦩</span> Flamingo</div>
+          <div class="animal-key-item"><span aria-hidden="true">🦫</span> Beaver</div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+<%- include('partials/footer') %>

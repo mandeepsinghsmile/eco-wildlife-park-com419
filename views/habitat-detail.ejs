@@ -1,0 +1,65 @@
+<%- include('partials/header', { title, pageStyle: 'habitats', pageScript: 'habitat' }) %>
+
+<section class="page-hero" style="--hero-color: <%= habitat.theme_color %>" aria-label="<%= habitat.name %> habitat header">
+  <div class="page-hero-bg" style="background-image: url('<%= habitat.image_url %>')"></div>
+  <div class="page-hero-overlay" style="background: linear-gradient(135deg, <%= habitat.theme_color %>cc, <%= habitat.theme_color %>44)"></div>
+  <div class="page-hero-content">
+    <a href="/habitats" class="back-link" aria-label="Back to all habitats">← All Habitats</a>
+    <span class="habitat-hero-icon" aria-hidden="true"><%= habitat.icon %></span>
+    <h1 class="page-hero-title"><%= habitat.name %></h1>
+    <p class="page-hero-subtitle"><%= habitat.description %></p>
+  </div>
+</section>
+
+<section class="habitat-detail-section">
+  <div class="container">
+
+    <div class="habitat-about">
+      <div class="habitat-about-text">
+        <h2>About This Habitat</h2>
+        <p><%= habitat.long_description %></p>
+      </div>
+    </div>
+
+    <div class="exhibits-section" aria-labelledby="exhibits-heading">
+      <div class="section-header">
+        <span class="section-eyebrow">What's Here</span>
+        <h2 id="exhibits-heading" class="section-title">Experiences &amp; Exhibits</h2>
+      </div>
+
+      <!-- Type filter buttons -->
+      <div class="exhibit-filters" role="group" aria-label="Filter exhibits by type">
+        <button class="filter-btn active" data-filter="all" id="filter-all">All</button>
+        <button class="filter-btn" data-filter="animal" id="filter-animal">🐾 Animals</button>
+        <button class="filter-btn" data-filter="experience" id="filter-experience">🎟️ Experiences</button>
+        <button class="filter-btn" data-filter="adventure" id="filter-adventure">🧗 Adventures</button>
+      </div>
+
+      <div class="exhibits-grid" id="exhibits-grid" aria-live="polite">
+        <% exhibits.forEach(exhibit => { %>
+        <article class="exhibit-card" data-type="<%= exhibit.type %>">
+          <div class="exhibit-card-img" style="background-image: url('<%= exhibit.image_url %>')" role="img" aria-label="<%= exhibit.name %>"></div>
+          <div class="exhibit-card-body">
+            <span class="exhibit-type-badge exhibit-type-<%= exhibit.type %>"><%= exhibit.type %></span>
+            <h3 class="exhibit-card-title"><%= exhibit.name %></h3>
+            <p class="exhibit-card-desc"><%= exhibit.description %></p>
+          </div>
+        </article>
+        <% }) %>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Other habitats -->
+<section class="related-habitats" aria-labelledby="related-heading">
+  <div class="container">
+    <h2 id="related-heading" class="section-title">Explore More Habitats</h2>
+    <div class="related-nav">
+      <a href="/habitats" class="btn btn-outline">View All Habitats →</a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

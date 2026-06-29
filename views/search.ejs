@@ -1,0 +1,90 @@
+<%- include('partials/header', { title, pageStyle: 'search', pageScript: 'search' }) %>
+
+<section class="page-hero page-hero--search" aria-label="Search page header">
+  <div class="page-hero-content">
+    <span class="section-eyebrow">Find Anything</span>
+    <h1 class="page-hero-title">Search the Park</h1>
+
+    <form class="search-form" id="search-form" role="search" aria-label="Search habitats and exhibits">
+      <div class="search-input-wrap">
+        <label for="search-input" class="sr-only">Search for habitats, animals, and experiences</label>
+        <input
+          type="search"
+          id="search-input"
+          name="q"
+          value="<%= q %>"
+          placeholder="Search habitats, animals, experiences…"
+          autocomplete="off"
+          aria-label="Search query"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+        />
+        <button type="submit" class="search-submit-btn" aria-label="Submit search">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="search-results-section">
+  <div class="container">
+
+    <div id="search-loading" class="search-loading" hidden aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Searching the park…</p>
+    </div>
+
+    <div id="search-results" class="search-results" aria-live="polite" aria-label="Search results">
+      <% if (q && results.length === 0) { %>
+        <div class="search-empty">
+          <span class="search-empty-icon" aria-hidden="true">🔍</span>
+          <h2>No results for "<%= q %>"</h2>
+          <p>Try different keywords, or <a href="/habitats">browse all habitats</a>.</p>
+        </div>
+      <% } else if (results.length > 0) { %>
+        <p class="search-count"><strong><%= results.length %></strong> result<%= results.length !== 1 ? 's' : '' %> for "<%= q %>"</p>
+        <div class="search-results-grid">
+          <% results.forEach(result => { %>
+          <article class="search-result-card">
+            <div class="search-result-body">
+              <span class="search-result-type search-result-type--<%= result.type %>"><%= result.type %></span>
+              <h3 class="search-result-title">
+                <% if (result.type === 'habitat') { %>
+                  <a href="/habitats/<%= result.slug %>"><%= result.name %></a>
+                <% } else { %>
+                  <a href="/habitats/<%= result.habitat_slug %>"><%= result.name %></a>
+                <% } %>
+              </h3>
+              <% if (result.type === 'exhibit') { %>
+                <p class="search-result-meta">In: <%= result.habitat_name %></p>
+              <% } %>
+              <p class="search-result-desc"><%= result.description %></p>
+            </div>
+          </article>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="search-empty">
+          <span class="search-empty-icon" aria-hidden="true">🌿</span>
+          <h2>What are you looking for?</h2>
+          <p>Search for habitats, animals, exhibits, and experiences across the park.</p>
+          <h3>Popular searches</h3>
+          <div class="popular-searches">
+            <button class="popular-tag" data-query="lion" id="search-lion">Lion</button>
+            <button class="popular-tag" data-query="rainforest" id="search-rainforest">Rainforest</button>
+            <button class="popular-tag" data-query="safari" id="search-safari">Safari</button>
+            <button class="popular-tag" data-query="shark" id="search-shark">Shark</button>
+            <button class="popular-tag" data-query="polar" id="search-polar">Polar Bear</button>
+            <button class="popular-tag" data-query="crocodile" id="search-crocodile">Crocodile</button>
+          </div>
+        </div>
+      <% } %>
+    </div>
+
+  </div>
+</section>
+
+<%- include('partials/footer') %>

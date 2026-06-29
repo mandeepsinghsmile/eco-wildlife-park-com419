@@ -1,0 +1,99 @@
+<%- include('partials/header', { title, pageStyle: 'events', pageScript: 'events' }) %>
+
+<section class="page-hero page-hero--events" aria-label="Events page header">
+  <div class="page-hero-content">
+    <span class="section-eyebrow">What's On</span>
+    <h1 class="page-hero-title">Park Events</h1>
+    <p class="page-hero-subtitle">From wildlife festivals to conservation workshops — there's always something special happening.</p>
+  </div>
+</section>
+
+<section class="events-section">
+  <div class="container">
+
+    <!-- Year & Category Filters -->
+    <div class="events-filters" aria-label="Filter events">
+      <div class="events-filter-group">
+        <label for="year-select" class="filter-label">Year:</label>
+        <select id="year-select" aria-label="Select year" class="events-select">
+          <% years.forEach(year => { %>
+          <option value="<%= year %>" <%= year === selectedYear ? 'selected' : '' %>><%= year %></option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="events-filter-group">
+        <label class="filter-label">Category:</label>
+        <div class="events-category-filters" role="group" aria-label="Filter by category">
+          <button class="filter-btn <%= selectedCategory === 'all' ? 'active' : '' %>" data-category="all" id="cat-all">All</button>
+          <button class="filter-btn <%= selectedCategory === 'wildlife_festival' ? 'active' : '' %>" data-category="wildlife_festival" id="cat-wildlife">🌿 Wildlife Festival</button>
+          <button class="filter-btn <%= selectedCategory === 'conservation_workshop' ? 'active' : '' %>" data-category="conservation_workshop" id="cat-conservation">🔬 Conservation</button>
+          <button class="filter-btn <%= selectedCategory === 'safari' ? 'active' : '' %>" data-category="safari" id="cat-safari">🚙 Safari</button>
+          <button class="filter-btn <%= selectedCategory === 'guest_speaker' ? 'active' : '' %>" data-category="guest_speaker" id="cat-speaker">🎤 Guest Speaker</button>
+          <button class="filter-btn <%= selectedCategory === 'family_activity' ? 'active' : '' %>" data-category="family_activity" id="cat-family">👨‍👩‍👧 Family</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Events list -->
+    <div id="events-loading" class="search-loading" hidden aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading events…</p>
+    </div>
+
+    <div id="events-grid" class="events-grid" aria-live="polite" aria-label="Events list">
+      <% if (events.length === 0) { %>
+        <div class="search-empty">
+          <span class="search-empty-icon" aria-hidden="true">📅</span>
+          <h2>No events found</h2>
+          <p>Try selecting a different year or category.</p>
+        </div>
+      <% } else { %>
+        <% events.forEach(event => { %>
+          <%
+            const isPast = event.event_date < today;
+            const displayDate = new Date(event.event_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+          %>
+          <article class="event-card <%= isPast ? 'event-card--past' : '' %>" aria-label="<%= event.title %>">
+            <div class="event-card-img-wrap">
+              <div class="event-card-img" style="background-image: url('<%= event.image_url %>')" role="img" aria-label="<%= event.title %>"></div>
+              <% if (isPast) { %>
+                <div class="event-past-overlay" aria-hidden="true">Past Event</div>
+              <% } %>
+              <% if (event.is_featured && !isPast) { %>
+                <div class="event-featured-badge" aria-label="Featured event">⭐ Featured</div>
+              <% } %>
+            </div>
+            <div class="event-card-body">
+              <span class="event-badge event-badge-<%= event.category %>">
+                <%= event.category.replace(/_/g, ' ') %>
+              </span>
+              <h2 class="event-card-title"><%= event.title %></h2>
+              <p class="event-card-date">
+                <time datetime="<%= event.event_date %>"><%= displayDate %></time>
+                <% if (isPast) { %><span class="past-label"> · Past Event</span><% } %>
+              </p>
+              <% if (event.habitat_name) { %>
+                <p class="event-card-location">📍 <%= event.habitat_name %></p>
+              <% } %>
+              <p class="event-card-desc"><%= event.description %></p>
+              <a href="/events/<%= event.id %>" class="event-card-link" aria-label="View details for <%= event.title %>">View Details →</a>
+            </div>
+          </article>
+        <% }) %>
+      <% } %>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // Pass server data to client script
+  window.EVENTS_DATA = {
+    selectedYear: <%= selectedYear %>,
+    selectedCategory: '<%= selectedCategory %>',
+    currentYear: <%= currentYear %>
+  };
+</script>
+
+<%- include('partials/footer') %>
