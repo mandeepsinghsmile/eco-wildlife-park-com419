@@ -1,0 +1,16 @@
+{
+  "name": "eco-wildlife-park",
+  "version": "1.0.0",
+  "description": "Eco-Adventure Wildlife Park marketing website",
+  "main": "index.mjs",
+  "type": "module",
+  "scripts": {
+    "start": "node index.mjs",
+    "dev": "node index.mjs"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.3",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2"
+  }
+}
